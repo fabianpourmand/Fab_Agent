@@ -4,6 +4,7 @@
  * Exports all scheduler components:
  *   - CronEngine: parse and compute cron expressions
  *   - HeartbeatService: interval-based recurring tasks
+ *   - LLMHeartbeatService: LLM-powered proactive tasks
  *   - WebhookHandler: webhook-triggered job invocation
  *   - SchedulerService: full IScheduler implementation
  */
@@ -26,6 +27,19 @@ export type {
   HeartbeatHandler,
   HeartbeatConfig,
 } from './heartbeat.service.js'
+
+// LLM-Powered Heartbeats
+export {
+  LLMHeartbeatService,
+  getLLMHeartbeatService,
+  createLLMHeartbeatService,
+  LLMHeartbeatType,
+} from './llm-heartbeat.service.js'
+
+export type {
+  LLMHeartbeatConfig,
+  LLMHeartbeatResult,
+} from './llm-heartbeat.service.js'
 
 export {
   WebhookHandler,

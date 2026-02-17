@@ -18,3 +18,6 @@ export * from './documents/index.js'
 
 // Session Compaction Service
 export * from './session/index.js'
+
+// AI Memory Consolidation (LLM-powered)
+export * from './consolidation/index.js'

@@ -4,6 +4,7 @@
  * Exports all agent components:
  *   - AgentOrchestrator: full agentic loop with tool calling
  *   - AgentPool: manages multiple agents (persistent + ephemeral)
+ *   - SwarmManager: multi-agent coordination with hierarchies
  */
 
 export {
@@ -25,3 +26,20 @@ export type {
   SpawnConfig,
   BackgroundTask,
 } from './agent-pool.js'
+
+// Swarm System (Multi-agent coordination)
+export {
+  SwarmManager,
+  createSwarmManager,
+  SwarmRole,
+  ExecutionPattern,
+} from './swarm.js'
+
+export type {
+  SwarmAgentConfig,
+  SwarmAgent,
+  SwarmTask,
+  SwarmTaskResult,
+  SwarmStats,
+  SwarmEvents,
+} from './swarm.js'

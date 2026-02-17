@@ -6,6 +6,7 @@ import { Sidebar } from './components/Sidebar'
 import { ChatPanel } from './components/ChatPanel'
 import { MemoryPanel } from './components/MemoryPanel'
 import { SettingsPanel } from './components/SettingsPanel'
+import { TeamPanel } from './components/TeamPanel'
 
 const queryClient = new QueryClient()
 
@@ -89,6 +90,7 @@ function AppContent() {
       <Sidebar />
       <main className="flex-1 overflow-hidden bg-gray-900">
         {currentPanel === 'chat' && <ChatPanel />}
+        {currentPanel === 'team' && <TeamPanel />}
         {currentPanel === 'memory' && <MemoryPanel />}
         {currentPanel === 'settings' && <SettingsPanel />}
       </main>
