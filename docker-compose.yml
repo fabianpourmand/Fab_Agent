@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  fab_agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fab_agent
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      # LLM Providers
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GOOGLE_AI_API_KEY=${GOOGLE_AI_API_KEY}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      # Channels
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN}
+      - SLACK_SIGNING_SECRET=${SLACK_SIGNING_SECRET}
+      - SLACK_APP_TOKEN=${SLACK_APP_TOKEN}
+      # Email
+      - IMAP_HOST=${IMAP_HOST}
+      - IMAP_PORT=${IMAP_PORT:-993}
+      - IMAP_USER=${IMAP_USER}
+      - IMAP_PASS=${IMAP_PASS}
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASS=${SMTP_PASS}
+      # Voice
+      - PICOVOICE_ACCESS_KEY=${PICOVOICE_ACCESS_KEY}
+      - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
+      # Security
+      - VAULT_MASTER_PASSWORD=${VAULT_MASTER_PASSWORD}
+    volumes:
+      # Persist SQLite database
+      - ./data:/app/data
+      # Persist workspaces
+      - ./workspaces:/app/workspaces
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - fab_network
+    # Uncomment for host network access (e.g., local Ollama)
+    # extra_hosts:
+    #   - "host.docker.internal:host-gateway"
+
+networks:
+  fab_network:
+    driver: bridge
+
+# ===========================================
+# Optional: PostgreSQL for future use
+# ===========================================
+# Uncomment when ready to migrate from SQLite
+#
+#   postgres:
+#     image: postgres:16-alpine
+#     container_name: fab_postgres
+#     restart: unless-stopped
+#     environment:
+#       - POSTGRES_USER=${POSTGRES_USER:-fab_agent}
+#       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-changeme}
+#       - POSTGRES_DB=${POSTGRES_DB:-fab_agent}
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+#     ports:
+#       - "5432:5432"
+#     healthcheck:
+#       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-fab_agent}"]
+#       interval: 10s
+#       timeout: 5s
+#       retries: 5
+#     networks:
+#       - fab_network
+#
+# volumes:
+#   postgres_data:

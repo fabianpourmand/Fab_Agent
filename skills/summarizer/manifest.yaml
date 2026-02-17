@@ -1,0 +1,70 @@
+name: summarizer
+version: 1.0.0
+description: Summarize text, documents, and conversations using AI providers
+author: Fab Agent
+entrypoint: summarizer.skill.js
+runtime: node
+approvalLevel: 1
+permissions:
+  - network
+actions:
+  - name: summarize_text
+    description: Summarize a block of text
+    parameters:
+      - name: text
+        type: string
+        description: The text to summarize
+        required: true
+      - name: maxLength
+        type: number
+        description: Target summary length in words
+        required: false
+        default: 150
+      - name: style
+        type: string
+        description: Summary style (bullet_points, paragraph, executive)
+        required: false
+        default: paragraph
+  - name: extract_key_points
+    description: Extract key points and action items from text
+    parameters:
+      - name: text
+        type: string
+        description: The text to extract key points from
+        required: true
+      - name: maxPoints
+        type: number
+        description: Maximum number of key points to extract
+        required: false
+        default: 5
+  - name: summarize_conversation
+    description: Summarize a conversation or chat history
+    parameters:
+      - name: messages
+        type: array
+        description: Array of {role, content} message objects
+        required: true
+      - name: focus
+        type: string
+        description: Specific aspect to focus on in the summary
+        required: false
+  - name: tldr
+    description: Generate a one-sentence TL;DR for any text
+    parameters:
+      - name: text
+        type: string
+        required: true
+tags:
+  - summarizer
+  - ai
+  - text
+  - nlp
+config:
+  ANTHROPIC_API_KEY:
+    type: string
+    description: Anthropic API key for Claude
+    required: false
+  OPENAI_API_KEY:
+    type: string
+    description: OpenAI API key as fallback
+    required: false

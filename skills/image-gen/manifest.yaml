@@ -1,0 +1,80 @@
+name: image-gen
+version: 1.0.0
+description: Generate and edit images using AI models (OpenAI DALL-E, etc.)
+author: Fab Agent
+entrypoint: image-gen.skill.js
+runtime: node
+approvalLevel: 2
+permissions:
+  - network
+  - filesystem
+actions:
+  - name: generate_image
+    description: Generate an image from a text prompt
+    parameters:
+      - name: prompt
+        type: string
+        description: Text description of the image to generate
+        required: true
+      - name: size
+        type: string
+        description: Image size (256x256, 512x512, 1024x1024, 1792x1024, 1024x1792)
+        required: false
+        default: 1024x1024
+      - name: quality
+        type: string
+        description: Image quality (standard, hd)
+        required: false
+        default: standard
+      - name: style
+        type: string
+        description: Image style (vivid, natural)
+        required: false
+        default: vivid
+      - name: savePath
+        type: string
+        description: Optional local path to save the image
+        required: false
+      - name: model
+        type: string
+        description: Model to use (dall-e-3, dall-e-2)
+        required: false
+        default: dall-e-3
+  - name: generate_variations
+    description: Generate variations of an existing image
+    parameters:
+      - name: imagePath
+        type: string
+        description: Local path to the source image file
+        required: true
+      - name: count
+        type: number
+        description: Number of variations to generate (1-4)
+        required: false
+        default: 1
+      - name: size
+        type: string
+        required: false
+        default: 1024x1024
+  - name: describe_image
+    description: Generate a text description of an image using AI vision
+    parameters:
+      - name: imagePath
+        type: string
+        description: Local path to the image file
+        required: true
+      - name: question
+        type: string
+        description: Specific question to ask about the image
+        required: false
+tags:
+  - image
+  - ai
+  - generation
+  - creative
+  - dall-e
+config:
+  OPENAI_API_KEY:
+    type: string
+    description: OpenAI API key for DALL-E image generation
+    required: true

@@ -1,0 +1,53 @@
+# ===========================================
+# Git Ignore File - Fab_agent
+# ===========================================
+
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build outputs
+dist/
+web/dist/
+
+# Environment files (sensitive - never commit!)
+.env
+.env.local
+.env.*.local
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Test coverage
+coverage/
+
+# Data directories (runtime data)
+data/*.db
+data/*.sqlite
+data/*.sqlite3
+
+# TypeScript build info
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Generated API docs (can be regenerated)
+docs/api/

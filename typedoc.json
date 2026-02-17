@@ -1,0 +1,47 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src/index.ts"],
+  "out": "docs/api",
+  "readme": "docs/README.md",
+  "theme": "default",
+  "compilerOptions": {
+    "skipLibCheck": true
+  },
+  "exclude": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/web/**",
+    "**/tests/**",
+    "**/*.test.ts",
+    "**/*.spec.ts"
+  ],
+  "entryPointStrategy": "expand",
+  "skipErrorChecking": true,
+  "excludeExternals": true,
+  "excludePrivate": false,
+  "excludeProtected": false,
+  "includeVersion": true,
+  "name": "Fab_agent API Documentation",
+  "navigationLinks": {
+    "GitHub": "https://github.com/your-org/fab_agent",
+    "Documentation": "/docs"
+  },
+  "categorizeByGroup": true,
+  "categoryOrder": [
+    "Core",
+    "Channels",
+    "Tools",
+    "Security",
+    "Scheduler",
+    "Agents",
+    "Observability",
+    "*"
+  ],
+  "sort": ["source-order"],
+  "visibilityFilters": {
+    "protected": true,
+    "private": true,
+    "inherited": true,
+    "external": false
+  }
+}

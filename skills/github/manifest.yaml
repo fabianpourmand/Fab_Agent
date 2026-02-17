@@ -1,0 +1,112 @@
+name: github
+version: 1.0.0
+description: GitHub repository, issues, and pull request management via REST API
+author: Fab Agent
+entrypoint: github.skill.js
+runtime: node
+approvalLevel: 2
+permissions:
+  - network
+actions:
+  - name: list_repos
+    description: List repositories for a user or organization
+    parameters:
+      - name: owner
+        type: string
+        description: GitHub username or organization name
+        required: true
+      - name: type
+        type: string
+        description: Repository type (all, owner, member, public, private)
+        required: false
+        default: all
+  - name: get_repo
+    description: Get details of a specific repository
+    parameters:
+      - name: owner
+        type: string
+        description: Repository owner
+        required: true
+      - name: repo
+        type: string
+        description: Repository name
+        required: true
+  - name: list_issues
+    description: List issues for a repository
+    parameters:
+      - name: owner
+        type: string
+        required: true
+      - name: repo
+        type: string
+        required: true
+      - name: state
+        type: string
+        description: Issue state (open, closed, all)
+        required: false
+        default: open
+      - name: limit
+        type: number
+        description: Max number of issues to return
+        required: false
+        default: 20
+  - name: create_issue
+    description: Create a new issue in a repository
+    parameters:
+      - name: owner
+        type: string
+        required: true
+      - name: repo
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: body
+        type: string
+        required: false
+      - name: labels
+        type: array
+        required: false
+  - name: list_prs
+    description: List pull requests for a repository
+    parameters:
+      - name: owner
+        type: string
+        required: true
+      - name: repo
+        type: string
+        required: true
+      - name: state
+        type: string
+        description: PR state (open, closed, all)
+        required: false
+        default: open
+  - name: get_file
+    description: Get the contents of a file from a repository
+    parameters:
+      - name: owner
+        type: string
+        required: true
+      - name: repo
+        type: string
+        required: true
+      - name: path
+        type: string
+        description: File path within the repository
+        required: true
+      - name: ref
+        type: string
+        description: Branch, tag, or commit SHA
+        required: false
+        default: main
+tags:
+  - github
+  - vcs
+  - developer
+  - git
+config:
+  GITHUB_TOKEN:
+    type: string
+    description: GitHub personal access token (or set GITHUB_TOKEN env var)
+    required: false
